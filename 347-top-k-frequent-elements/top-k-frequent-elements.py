@@ -7,11 +7,16 @@ class Solution:
             else:
                 count[num] = 1
 
-        sorted_dict = dict(sorted(count.items(), key=lambda x: x[1], reverse=True))
+        bucket = [[] for _ in range(len(nums) + 1)]
 
-        result = []
-        for key,value in sorted_dict.items():
-            if len(result) != k:
-                result.append(key)
+        for key,value in count.items():
+            bucket[value].append(key)
 
-        return result
+        res = []
+
+        for nums in reversed(bucket):
+            if(len(res)!=k):
+                for num in nums:
+                    res.append(num)
+
+        return res
