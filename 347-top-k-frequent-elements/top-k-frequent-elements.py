@@ -15,8 +15,8 @@ class Solution:
         res = []
 
         for nums in reversed(bucket):
-            if(len(res)!=k):
-                for num in nums:
+            for num in nums:
+                if(len(res)!=k):
                     res.append(num)
 
         return res
