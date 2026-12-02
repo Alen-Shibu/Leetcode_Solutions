@@ -5,9 +5,12 @@ class Solution:
             if num in count:
                 count[num] = count[num] + 1
             else:
-                count[num] = 1
+                count[num] = 1 
+ 
+        bucket = []
 
-        bucket = [[] for _ in range(len(nums) + 1)]
+        for _ in range(len(nums)+1):
+            bucket.append([])
 
         for key,value in count.items():
             bucket[value].append(key)
